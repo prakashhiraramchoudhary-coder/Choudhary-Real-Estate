@@ -1,6 +1,4 @@
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,27 +72,38 @@ nav a{margin:4px}
 <div class="logo">CHOUDHARY REAL ESTATE</div>
 <nav>
 <a href="#home">Home</a>
-<a href="#properties">Properties</a>
+<a href="#publicProperties">Properties</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
+
 <div class="hero" id="home">
 <h1>Find Your Dream Property</h1>
 <p>Premium Residential & Commercial Properties in Virar</p>
-<a href="#properties"><button>Explore Properties</button></a>
+<a href="#publicProperties"><button>Explore Properties</button></a>
 </div>
-<section class="public-section" id="properties">
+
+<!-- FIXED: Public section has its own unique ID -->
+<section class="public-section" id="publicProperties">
 <h2 class="heading">FEATURED PROPERTIES</h2>
 <div class="filters">
 <select id="publicCategory" onchange="renderPublic()">
-<option value="">All Categories</option><option>Residential</option><option>Commercial</option><option>Plot</option>
+<option value="">All Categories</option>
+<option>Residential</option>
+<option>Commercial</option>
+<option>Plot</option>
 </select>
 <select id="publicBhk" onchange="renderPublic()">
-<option value="">All BHK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option>
+<option value="">All BHK</option>
+<option>1 BHK</option>
+<option>2 BHK</option>
+<option>3 BHK</option>
+<option>4 BHK</option>
 </select>
 </div>
 <div class="cards" id="propertyCards"></div>
 </section>
+
 <section class="public-section" id="contact">
 <h2 class="heading">CUSTOMER ENQUIRY</h2>
 <form id="enquiryForm" style="max-width:550px;margin:auto">
@@ -140,7 +149,10 @@ nav a{margin:4px}
 
 <main class="admin-main">
 <div class="topbar">
-<div><h2 class="gold" style="margin:0">Welcome, Admin</h2><p class="small">Real Estate Business Management</p></div>
+<div>
+<h2 class="gold" style="margin:0">Welcome, Admin</h2>
+<p class="small">Real Estate Business Management</p>
+</div>
 <div class="tag">PRIVATE ACCESS</div>
 </div>
 
@@ -162,31 +174,69 @@ nav a{margin:4px}
 </div>
 </div>
 
+<!-- ADMIN PROPERTIES TAB: ID remains "properties" -->
 <div id="properties" class="tab">
 <h2>Property Management</h2>
+
 <div class="panel">
 <h3 id="propertyFormTitle">Add New Property</h3>
+<p class="muted">Enter property details below and click Save Property.</p>
 <input type="hidden" id="editId">
+
 <div class="grid2">
-<input id="pTitle" placeholder="Property Title">
-<input id="pLocation" placeholder="Location / Area">
-<input id="pPrice" placeholder="Price (e.g. ₹55 Lakh)">
-<select id="pCategory"><option value="">Select Category</option><option>Residential</option><option>Commercial</option><option>Plot</option></select>
-<select id="pType"><option value="">Select BHK / Type</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Shop</option><option>Office</option><option>Plot</option></select>
+<input id="pTitle" placeholder="Property Title *">
+<input id="pLocation" placeholder="Location / Area *">
+<input id="pPrice" placeholder="Price (e.g. ₹55 Lakh) *">
+
+<select id="pCategory">
+<option value="">Select Category</option>
+<option>Residential</option>
+<option>Commercial</option>
+<option>Plot</option>
+</select>
+
+<select id="pType">
+<option value="">Select BHK / Type</option>
+<option>1 BHK</option>
+<option>2 BHK</option>
+<option>3 BHK</option>
+<option>4 BHK</option>
+<option>Shop</option>
+<option>Office</option>
+<option>Plot</option>
+</select>
+
 <input id="pBuilder" placeholder="Builder / Developer Name">
 <input id="pImage" placeholder="Main Photo URL">
 <input id="pVideo" placeholder="Video URL (Optional)">
 </div>
+
 <textarea id="pDescription" placeholder="Full Property Description"></textarea>
+
 <button onclick="saveProperty()">SAVE PROPERTY</button>
 <button class="secondary" onclick="clearPropertyForm()">CLEAR FORM</button>
 </div>
+
 <div class="panel">
 <h3>Property List & Filters</h3>
 <div class="filters">
 <input id="searchProperty" placeholder="Search property..." oninput="renderManageProperties()">
-<select id="filterCategory" onchange="renderManageProperties()"><option value="">All Categories</option><option>Residential</option><option>Commercial</option><option>Plot</option></select>
-<select id="filterBhk" onchange="renderManageProperties()"><option value="">All Types</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Shop</option><option>Office</option><option>Plot</option></select>
+<select id="filterCategory" onchange="renderManageProperties()">
+<option value="">All Categories</option>
+<option>Residential</option>
+<option>Commercial</option>
+<option>Plot</option>
+</select>
+<select id="filterBhk" onchange="renderManageProperties()">
+<option value="">All Types</option>
+<option>1 BHK</option>
+<option>2 BHK</option>
+<option>3 BHK</option>
+<option>4 BHK</option>
+<option>Shop</option>
+<option>Office</option>
+<option>Plot</option>
+</select>
 </div>
 <div id="propertyManagementList"></div>
 </div>
@@ -204,7 +254,13 @@ nav a{margin:4px}
 <h3>Filter Customer Leads</h3>
 <div class="filters">
 <input id="searchLead" placeholder="Search name / phone" oninput="renderEnquiries()">
-<select id="leadFilter" onchange="renderEnquiries()"><option value="">All Lead Status</option><option>New</option><option>Contacted</option><option>Interested</option><option>Closed</option></select>
+<select id="leadFilter" onchange="renderEnquiries()">
+<option value="">All Lead Status</option>
+<option>New</option>
+<option>Contacted</option>
+<option>Interested</option>
+<option>Closed</option>
+</select>
 </div>
 <div id="enquiryManagementList"></div>
 </div>
@@ -260,152 +316,322 @@ const ADMIN_USER="Admin7276";
 const ADMIN_PASS="CRE And Sons";
 const ADMIN_ROUTE="#CRE-PRIVATE-2026";
 
+const $=id=>document.getElementById(id);
+
 let properties=JSON.parse(localStorage.getItem("cre_properties")||"null")||[
 {id:1,title:"Luxury 2 BHK Apartment",location:"Virar West",price:"₹55 Lakh",category:"Residential",type:"2 BHK",builder:"",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",video:"",description:"Modern premium apartment."},
 {id:2,title:"Premium 3 BHK Apartment",location:"Virar East",price:"₹75 Lakh",category:"Residential",type:"3 BHK",builder:"",image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",video:"",description:"Beautiful family home."}
 ];
+
 let enquiries=JSON.parse(localStorage.getItem("cre_enquiries")||"[]");
 let builders=JSON.parse(localStorage.getItem("cre_builders")||"[]");
 let loggedIn=false;
 
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
 function save(){
 localStorage.setItem("cre_properties",JSON.stringify(properties));
 localStorage.setItem("cre_enquiries",JSON.stringify(enquiries));
 localStorage.setItem("cre_builders",JSON.stringify(builders));
 }
+
 function showPage(){
 const admin=location.hash===ADMIN_ROUTE;
-document.getElementById("sitePage").style.display=admin?"none":"block";
-document.getElementById("adminPage").style.display=admin?"block":"none";
+$("sitePage").style.display=admin?"none":"block";
+$("adminPage").style.display=admin?"block":"none";
 if(!admin)renderPublic();
 }
 window.addEventListener("hashchange",showPage);
 
 function renderPublic(){
-const category=document.getElementById("publicCategory").value;
-const type=document.getElementById("publicBhk").value;
-const items=properties.filter(p=>(!category||p.category===category)&&(!type||p.type===type));
-document.getElementById("propertyCards").innerHTML=items.map(p=>`
-<div class="card"><img src="${safe(p.image)}" onerror="this.style.display='none'">
-<div class="card-body"><h3 class="gold">${safe(p.title)}</h3>
-<p>${safe(p.location)}</p><p>${safe(p.category)} · ${safe(p.type)}</p>
-<h3 class="gold">${safe(p.price)}</h3><p>${safe(p.description)}</p>
+const category=$("publicCategory").value;
+const type=$("publicBhk").value;
+
+const items=properties.filter(p=>
+(!category||p.category===category)&&(!type||p.type===type)
+);
+
+$("propertyCards").innerHTML=items.map(p=>`
+<div class="card">
+<img src="${safe(p.image)}" onerror="this.style.display='none'">
+<div class="card-body">
+<h3 class="gold">${safe(p.title)}</h3>
+<p>${safe(p.location)}</p>
+<p>${safe(p.category)} · ${safe(p.type)}</p>
+<h3 class="gold">${safe(p.price)}</h3>
+<p>${safe(p.description)}</p>
 <button onclick="chooseProperty('${p.id}')">Enquire Now</button>
 ${p.video?`<p><a style="color:#dfbd69" href="${safe(p.video)}" target="_blank">Watch Property Video</a></p>`:""}
-</div></div>`).join("")||"<p>No properties found.</p>";
-const sel=document.getElementById("cProperty");
-sel.innerHTML='<option value="">Select Property</option>'+properties.map(p=>`<option value="${p.id}">${safe(p.title)}</option>`).join("");
-}
-function chooseProperty(id){document.getElementById("cProperty").value=id;document.getElementById("contact").scrollIntoView({behavior:"smooth"});}
+</div>
+</div>`).join("")||"<p>No properties found.</p>";
 
-document.getElementById("enquiryForm").addEventListener("submit",e=>{
+$("cProperty").innerHTML=
+'<option value="">Select Property</option>'+
+properties.map(p=>`<option value="${p.id}">${safe(p.title)}</option>`).join("");
+}
+
+function chooseProperty(id){
+$("cProperty").value=id;
+$("contact").scrollIntoView({behavior:"smooth"});
+}
+
+$("enquiryForm").addEventListener("submit",e=>{
 e.preventDefault();
-enquiries.push({id:Date.now(),name:cName.value,phone:cPhone.value,email:cEmail.value,property:cProperty.selectedOptions[0].text,message:cMessage.value,date:new Date().toLocaleString(),status:"New"});
-save();e.target.reset();status.textContent="Thank you! Your enquiry has been saved on this device.";
+enquiries.push({
+id:Date.now(),
+name:$("cName").value,
+phone:$("cPhone").value,
+email:$("cEmail").value,
+property:$("cProperty").selectedOptions[0].text,
+message:$("cMessage").value,
+date:new Date().toLocaleString(),
+status:"New"
+});
+save();
+e.target.reset();
+$("status").textContent="Thank you! Your enquiry has been saved on this device.";
 });
 
 function login(){
-if(username.value===ADMIN_USER&&password.value===ADMIN_PASS){
+if($("username").value===ADMIN_USER&&$("password").value===ADMIN_PASS){
 loggedIn=true;
-loginScreen.style.display="none";
-adminLayout.style.display="grid";
+$("loginScreen").style.display="none";
+$("adminLayout").style.display="grid";
 refreshAdmin();
-}else loginStatus.textContent="Incorrect username or password.";
+}else{
+$("loginStatus").textContent="Incorrect username or password.";
 }
-function logout(){loggedIn=false;adminLayout.style.display="none";loginScreen.style.display="block";password.value="";}
+}
+
+function logout(){
+loggedIn=false;
+$("adminLayout").style.display="none";
+$("loginScreen").style.display="block";
+$("password").value="";
+}
+
 function showTab(id,btn){
 document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
+$(id).classList.add("active");
 document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
 refreshAdmin();
 }
+
 function refreshAdmin(){
 if(!loggedIn)return;
-statProperties.textContent=properties.length;
-statEnquiries.textContent=enquiries.length;
-statBuilders.textContent=builders.length;
-statNew.textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
-leadTotal.textContent=enquiries.length;
-leadNew.textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
-leadContacted.textContent=enquiries.filter(e=>e.status==="Contacted").length;
-leadClosed.textContent=enquiries.filter(e=>e.status==="Closed").length;
-reportResidential.textContent=properties.filter(p=>p.category==="Residential").length;
-reportCommercial.textContent=properties.filter(p=>p.category==="Commercial").length;
-reportPlots.textContent=properties.filter(p=>p.category==="Plot").length;
-reportInterested.textContent=enquiries.filter(e=>e.status==="Interested").length;
-recentEnquiries.innerHTML=enquiries.slice(-5).reverse().map(e=>`<p>${safe(e.name)} · ${safe(e.phone)} · <span class="tag">${safe(e.status||"New")}</span></p>`).join("")||"No enquiries yet.";
-renderManageProperties();renderEnquiries();renderBuilders();
+
+$("statProperties").textContent=properties.length;
+$("statEnquiries").textContent=enquiries.length;
+$("statBuilders").textContent=builders.length;
+$("statNew").textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
+
+$("leadTotal").textContent=enquiries.length;
+$("leadNew").textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
+$("leadContacted").textContent=enquiries.filter(e=>e.status==="Contacted").length;
+$("leadClosed").textContent=enquiries.filter(e=>e.status==="Closed").length;
+
+$("reportResidential").textContent=properties.filter(p=>p.category==="Residential").length;
+$("reportCommercial").textContent=properties.filter(p=>p.category==="Commercial").length;
+$("reportPlots").textContent=properties.filter(p=>p.category==="Plot").length;
+$("reportInterested").textContent=enquiries.filter(e=>e.status==="Interested").length;
+
+$("recentEnquiries").innerHTML=enquiries.slice(-5).reverse().map(e=>
+`<p>${safe(e.name)} · ${safe(e.phone)} · <span class="tag">${safe(e.status||"New")}</span></p>`
+).join("")||"No enquiries yet.";
+
+renderManageProperties();
+renderEnquiries();
+renderBuilders();
 }
+
 function clearPropertyForm(){
-["editId","pTitle","pLocation","pPrice","pCategory","pType","pBuilder","pImage","pVideo","pDescription"].forEach(id=>document.getElementById(id).value="");
-propertyFormTitle.textContent="Add New Property";
+["editId","pTitle","pLocation","pPrice","pCategory","pType","pBuilder","pImage","pVideo","pDescription"].forEach(id=>$(id).value="");
+$("propertyFormTitle").textContent="Add New Property";
 }
+
 function saveProperty(){
 if(!loggedIn)return;
-let id=editId.value;
-let title=pTitle.value.trim(),location=pLocation.value.trim(),price=pPrice.value.trim();
-if(!title||!location||!price){alert("Title, location and price are required.");return;}
-let item={id:id?Number(id):Date.now(),title,location,price,category:pCategory.value,type:pType.value,builder:pBuilder.value,image:pImage.value,video:pVideo.value,description:pDescription.value};
-if(id)properties=properties.map(p=>String(p.id)===id?item:p);else properties.push(item);
-save();clearPropertyForm();refreshAdmin();renderPublic();alert("Property saved successfully.");
+
+let id=$("editId").value;
+let title=$("pTitle").value.trim();
+let locationValue=$("pLocation").value.trim();
+let price=$("pPrice").value.trim();
+
+if(!title||!locationValue||!price){
+alert("Title, location and price are required.");
+return;
 }
+
+let item={
+id:id?Number(id):Date.now(),
+title,
+location:locationValue,
+price,
+category:$("pCategory").value,
+type:$("pType").value,
+builder:$("pBuilder").value,
+image:$("pImage").value,
+video:$("pVideo").value,
+description:$("pDescription").value
+};
+
+if(id){
+properties=properties.map(p=>String(p.id)===id?item:p);
+}else{
+properties.push(item);
+}
+
+save();
+clearPropertyForm();
+refreshAdmin();
+renderPublic();
+alert("Property saved successfully.");
+}
+
 function editProperty(id){
-let p=properties.find(x=>String(x.id)===String(id));if(!p)return;
-editId.value=p.id;pTitle.value=p.title;pLocation.value=p.location;pPrice.value=p.price;
-pCategory.value=p.category||"";pType.value=p.type||"";pBuilder.value=p.builder||"";
-pImage.value=p.image||"";pVideo.value=p.video||"";pDescription.value=p.description||"";
-propertyFormTitle.textContent="Edit Property";
-document.getElementById("properties").scrollIntoView({behavior:"smooth"});
+let p=properties.find(x=>String(x.id)===String(id));
+if(!p)return;
+
+$("editId").value=p.id;
+$("pTitle").value=p.title;
+$("pLocation").value=p.location;
+$("pPrice").value=p.price;
+$("pCategory").value=p.category||"";
+$("pType").value=p.type||"";
+$("pBuilder").value=p.builder||"";
+$("pImage").value=p.image||"";
+$("pVideo").value=p.video||"";
+$("pDescription").value=p.description||"";
+
+$("propertyFormTitle").textContent="Edit Property";
+$("properties").scrollIntoView({behavior:"smooth"});
 }
+
 function deleteProperty(id){
 if(!loggedIn||!confirm("Delete this property?"))return;
-properties=properties.filter(p=>String(p.id)!==String(id));save();refreshAdmin();renderPublic();
+properties=properties.filter(p=>String(p.id)!==String(id));
+save();
+refreshAdmin();
+renderPublic();
 }
+
 function renderManageProperties(){
 if(!loggedIn)return;
-let q=(searchProperty.value||"").toLowerCase(),cat=filterCategory.value,type=filterBhk.value;
-let items=properties.filter(p=>(!q||(p.title+" "+p.location).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!type||p.type===type));
-propertyManagementList.innerHTML=items.map(p=>`<div class="panel">
-<b class="gold">${safe(p.title)}</b><p>${safe(p.location)} · ${safe(p.type)} · ${safe(p.price)}</p>
+
+let q=($("searchProperty").value||"").toLowerCase();
+let cat=$("filterCategory").value;
+let type=$("filterBhk").value;
+
+let items=properties.filter(p=>
+(!q||(p.title+" "+p.location).toLowerCase().includes(q))&&
+(!cat||p.category===cat)&&
+(!type||p.type===type)
+);
+
+$("propertyManagementList").innerHTML=items.map(p=>`
+<div class="panel">
+<b class="gold">${safe(p.title)}</b>
+<p>${safe(p.location)} · ${safe(p.type)} · ${safe(p.price)}</p>
 <p class="small">${safe(p.category)} | Builder: ${safe(p.builder)}</p>
 <button class="action" onclick="editProperty('${p.id}')">EDIT</button>
 <button class="action danger" onclick="deleteProperty('${p.id}')">DELETE</button>
 </div>`).join("")||"No matching properties.";
 }
+
 function renderEnquiries(){
 if(!loggedIn)return;
-let q=(searchLead.value||"").toLowerCase(),f=leadFilter.value;
-let items=enquiries.filter(e=>(!q||(e.name+" "+e.phone).toLowerCase().includes(q))&&(!f||(e.status||"New")===f));
-enquiryManagementList.innerHTML=items.map(e=>`<div class="panel">
-<h3>${safe(e.name)}</h3><p>Phone: ${safe(e.phone)} | Email: ${safe(e.email)}</p>
-<p>Property: ${safe(e.property)}</p><p>Requirements: ${safe(e.message)}</p><p class="small">${safe(e.date)}</p>
+
+let q=($("searchLead").value||"").toLowerCase();
+let f=$("leadFilter").value;
+
+let items=enquiries.filter(e=>
+(!q||(e.name+" "+e.phone).toLowerCase().includes(q))&&
+(!f||(e.status||"New")===f)
+);
+
+$("enquiryManagementList").innerHTML=items.map(e=>`
+<div class="panel">
+<h3>${safe(e.name)}</h3>
+<p>Phone: ${safe(e.phone)} | Email: ${safe(e.email)}</p>
+<p>Property: ${safe(e.property)}</p>
+<p>Requirements: ${safe(e.message)}</p>
+<p class="small">${safe(e.date)}</p>
 <select onchange="updateLead(${e.id},this.value)">
-${["New","Contacted","Interested","Closed"].map(s=>`<option ${((e.status||"New")===s)?"selected":""}>${s}</option>`).join("")}
+${["New","Contacted","Interested","Closed"].map(s=>
+`<option ${((e.status||"New")===s)?"selected":""}>${s}</option>`
+).join("")}
 </select>
 <button class="action danger" onclick="deleteLead(${e.id})">DELETE LEAD</button>
 </div>`).join("")||"No matching enquiries.";
 }
-function updateLead(id,statusValue){let e=enquiries.find(x=>x.id===id);if(e){e.status=statusValue;save();refreshAdmin();}}
-function deleteLead(id){if(!confirm("Delete this enquiry?"))return;enquiries=enquiries.filter(e=>e.id!==id);save();refreshAdmin();}
+
+function updateLead(id,statusValue){
+let e=enquiries.find(x=>x.id===id);
+if(e){e.status=statusValue;save();refreshAdmin();}
+}
+
+function deleteLead(id){
+if(!confirm("Delete this enquiry?"))return;
+enquiries=enquiries.filter(e=>e.id!==id);
+save();
+refreshAdmin();
+}
+
 function addBuilder(){
 if(!loggedIn)return;
-if(!bName.value.trim()){alert("Enter builder name.");return;}
-builders.push({id:Date.now(),name:bName.value,phone:bPhone.value,project:bProject.value,location:bLocation.value});
-save();["bName","bPhone","bProject","bLocation"].forEach(id=>document.getElementById(id).value="");refreshAdmin();
+if(!$("bName").value.trim()){
+alert("Enter builder name.");
+return;
 }
+
+builders.push({
+id:Date.now(),
+name:$("bName").value,
+phone:$("bPhone").value,
+project:$("bProject").value,
+location:$("bLocation").value
+});
+
+save();
+["bName","bPhone","bProject","bLocation"].forEach(id=>$(id).value="");
+refreshAdmin();
+}
+
 function renderBuilders(){
 if(!loggedIn)return;
-builderList.innerHTML=builders.map(b=>`<div class="panel"><h3>${safe(b.name)}</h3><p>${safe(b.project)} · ${safe(b.location)}</p><p>${safe(b.phone)}</p><button class="action danger" onclick="deleteBuilder(${b.id})">DELETE</button></div>`).join("")||"No builders added.";
+
+$("builderList").innerHTML=builders.map(b=>`
+<div class="panel">
+<h3>${safe(b.name)}</h3>
+<p>${safe(b.project)} · ${safe(b.location)}</p>
+<p>${safe(b.phone)}</p>
+<button class="action danger" onclick="deleteBuilder(${b.id})">DELETE</button>
+</div>`).join("")||"No builders added.";
 }
-function deleteBuilder(id){if(!confirm("Delete builder?"))return;builders=builders.filter(b=>b.id!==id);save();refreshAdmin();}
+
+function deleteBuilder(id){
+if(!confirm("Delete builder?"))return;
+builders=builders.filter(b=>b.id!==id);
+save();
+refreshAdmin();
+}
+
 function downloadBackup(){
 let data={properties,enquiries,builders};
 let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="CRE-business-backup.json";a.click();URL.revokeObjectURL(a.href);
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="CRE-business-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
 }
+
 showPage();
 </script>
 </body>
 </html>
+
+
