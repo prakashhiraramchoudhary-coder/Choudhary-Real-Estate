@@ -1,0 +1,411 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choudhary Real Estate</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#f5f1e8;font-family:Arial,sans-serif}
+:root{--gold:#d7b45b;--panel:#171b24;--muted:#a5a7ad}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;background:var(--gold);color:#151515;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;background:#10141c;border:1px solid #45404a;color:white;border-radius:7px}
+header{background:#090b10;border-bottom:1px solid #80662e;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;color:var(--gold);font-weight:bold}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:90px 15px;background:linear-gradient(#080a10aa,#080a10dd),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400') center/cover}
+.hero h1{font-size:40px;color:var(--gold)}
+section.public-section{padding:40px 6%}
+.heading{text-align:center;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.card,.panel{background:var(--panel);border:1px solid #38343a;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:17px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+footer{text-align:center;background:#080a0e;padding:25px;color:#aaa}
+#adminPage{display:none;min-height:100vh;background:radial-gradient(ellipse at top right,#332a18 0%,#11141c 38%,#090b10 100%)}
+.login-wrap{max-width:430px;margin:80px auto;padding:25px}
+.login-box{background:#171b24;border:1px solid #8b7038;border-radius:15px;padding:30px;box-shadow:0 20px 70px #0009}
+.admin-layout{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+.sidebar{background:#090b11;border-right:1px solid #4e4026;padding:25px 15px}
+.sidebar h2{font-size:19px;color:var(--gold);padding:0 10px}
+.side-btn{width:100%;text-align:left;background:transparent;color:#ddd;margin:4px 0;border:1px solid transparent}
+.side-btn.active,.side-btn:hover{background:#29251c;color:var(--gold);border-color:#67542e}
+.admin-main{padding:28px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #34333a;padding-bottom:18px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;margin-bottom:25px}
+.stat{background:linear-gradient(145deg,#24232a,#131720);border:1px solid #51432a;border-radius:12px;padding:20px}
+.stat small{color:#aaa}
+.stat h2{font-size:30px;color:var(--gold);margin:12px 0 0}
+.panel{padding:20px;margin:15px 0}
+.panel h3{color:var(--gold);margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #363943;font-size:14px}
+th{color:var(--gold)}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#35301f;color:#e5c978;font-size:12px}
+.action{padding:7px 10px;margin:3px;font-size:12px}
+.danger{background:#8d3434;color:white}
+.secondary{background:#343b49;color:white}
+.tab{display:none}
+.tab.active{display:block}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:15px 0}
+#adminPage .small{font-size:12px;color:#aaa}
+@media(max-width:750px){
+.admin-layout{grid-template-columns:1fr}
+.sidebar{border-right:0;border-bottom:1px solid #55482e}
+.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}
+.admin-main{padding:15px}
+header{flex-wrap:wrap;gap:12px}
+nav a{margin:4px}
+.hero h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div id="sitePage">
+<header>
+<div class="logo">CHOUDHARY REAL ESTATE</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#properties">Properties</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<div class="hero" id="home">
+<h1>Find Your Dream Property</h1>
+<p>Premium Residential & Commercial Properties in Virar</p>
+<a href="#properties"><button>Explore Properties</button></a>
+</div>
+<section class="public-section" id="properties">
+<h2 class="heading">FEATURED PROPERTIES</h2>
+<div class="filters">
+<select id="publicCategory" onchange="renderPublic()">
+<option value="">All Categories</option><option>Residential</option><option>Commercial</option><option>Plot</option>
+</select>
+<select id="publicBhk" onchange="renderPublic()">
+<option value="">All BHK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option>
+</select>
+</div>
+<div class="cards" id="propertyCards"></div>
+</section>
+<section class="public-section" id="contact">
+<h2 class="heading">CUSTOMER ENQUIRY</h2>
+<form id="enquiryForm" style="max-width:550px;margin:auto">
+<input id="cName" placeholder="Your Name" required>
+<input id="cPhone" placeholder="Mobile Number" required>
+<input id="cEmail" type="email" placeholder="Email (Optional)">
+<select id="cProperty"><option value="">Select Property</option></select>
+<textarea id="cMessage" placeholder="Your Requirements"></textarea>
+<button type="submit">Submit Enquiry</button>
+<p id="status" class="small"></p>
+</form>
+</section>
+<footer>© 2026 Choudhary Real Estate | Virar, Maharashtra</footer>
+</div>
+
+<div id="adminPage">
+<div id="loginScreen" class="login-wrap">
+<div class="login-box">
+<h1 class="gold">CRE ADMIN</h1>
+<p class="muted">Private Management Portal</p>
+<input id="username" placeholder="Admin Username">
+<input id="password" type="password" placeholder="Admin Password">
+<button style="width:100%;margin-top:12px" onclick="login()">LOGIN TO DASHBOARD</button>
+<p id="loginStatus" class="small"></p>
+</div>
+</div>
+
+<div id="adminLayout" class="admin-layout" style="display:none">
+<aside class="sidebar">
+<h2>CRE MANAGEMENT</h2>
+<p class="small" style="padding-left:10px">PRIVATE ADMIN PORTAL</p>
+<nav>
+<button class="side-btn active" onclick="showTab('dashboard',this)">▦ Dashboard</button>
+<button class="side-btn" onclick="showTab('properties',this)">⌂ Properties</button>
+<button class="side-btn" onclick="showTab('enquiries',this)">☷ Enquiries</button>
+<button class="side-btn" onclick="showTab('builders',this)">♙ Builders</button>
+<button class="side-btn" onclick="showTab('reports',this)">▤ Reports</button>
+<button class="side-btn" onclick="showTab('settings',this)">⚙ Settings</button>
+</nav>
+<p class="small" style="margin:25px 10px">Choudhary Real Estate<br>Virar, Maharashtra</p>
+<button class="secondary" style="width:100%" onclick="logout()">Logout</button>
+</aside>
+
+<main class="admin-main">
+<div class="topbar">
+<div><h2 class="gold" style="margin:0">Welcome, Admin</h2><p class="small">Real Estate Business Management</p></div>
+<div class="tag">PRIVATE ACCESS</div>
+</div>
+
+<div id="dashboard" class="tab active">
+<h2>Dashboard Overview</h2>
+<div class="stats">
+<div class="stat"><small>Total Properties</small><h2 id="statProperties">0</h2></div>
+<div class="stat"><small>Total Enquiries</small><h2 id="statEnquiries">0</h2></div>
+<div class="stat"><small>Total Builders</small><h2 id="statBuilders">0</h2></div>
+<div class="stat"><small>New Leads</small><h2 id="statNew">0</h2></div>
+</div>
+<div class="panel">
+<h3>Recent Customer Enquiries</h3>
+<div id="recentEnquiries"></div>
+</div>
+<div class="panel">
+<h3>Business Overview</h3>
+<p class="muted">Manage your properties, builder contacts and customer leads from the menu.</p>
+</div>
+</div>
+
+<div id="properties" class="tab">
+<h2>Property Management</h2>
+<div class="panel">
+<h3 id="propertyFormTitle">Add New Property</h3>
+<input type="hidden" id="editId">
+<div class="grid2">
+<input id="pTitle" placeholder="Property Title">
+<input id="pLocation" placeholder="Location / Area">
+<input id="pPrice" placeholder="Price (e.g. ₹55 Lakh)">
+<select id="pCategory"><option value="">Select Category</option><option>Residential</option><option>Commercial</option><option>Plot</option></select>
+<select id="pType"><option value="">Select BHK / Type</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Shop</option><option>Office</option><option>Plot</option></select>
+<input id="pBuilder" placeholder="Builder / Developer Name">
+<input id="pImage" placeholder="Main Photo URL">
+<input id="pVideo" placeholder="Video URL (Optional)">
+</div>
+<textarea id="pDescription" placeholder="Full Property Description"></textarea>
+<button onclick="saveProperty()">SAVE PROPERTY</button>
+<button class="secondary" onclick="clearPropertyForm()">CLEAR FORM</button>
+</div>
+<div class="panel">
+<h3>Property List & Filters</h3>
+<div class="filters">
+<input id="searchProperty" placeholder="Search property..." oninput="renderManageProperties()">
+<select id="filterCategory" onchange="renderManageProperties()"><option value="">All Categories</option><option>Residential</option><option>Commercial</option><option>Plot</option></select>
+<select id="filterBhk" onchange="renderManageProperties()"><option value="">All Types</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Shop</option><option>Office</option><option>Plot</option></select>
+</div>
+<div id="propertyManagementList"></div>
+</div>
+</div>
+
+<div id="enquiries" class="tab">
+<h2>Customer Enquiries & Leads</h2>
+<div class="stats">
+<div class="stat"><small>Total Leads</small><h2 id="leadTotal">0</h2></div>
+<div class="stat"><small>New</small><h2 id="leadNew">0</h2></div>
+<div class="stat"><small>Contacted</small><h2 id="leadContacted">0</h2></div>
+<div class="stat"><small>Closed</small><h2 id="leadClosed">0</h2></div>
+</div>
+<div class="panel">
+<h3>Filter Customer Leads</h3>
+<div class="filters">
+<input id="searchLead" placeholder="Search name / phone" oninput="renderEnquiries()">
+<select id="leadFilter" onchange="renderEnquiries()"><option value="">All Lead Status</option><option>New</option><option>Contacted</option><option>Interested</option><option>Closed</option></select>
+</div>
+<div id="enquiryManagementList"></div>
+</div>
+</div>
+
+<div id="builders" class="tab">
+<h2>Builder & Developer Management</h2>
+<div class="panel">
+<h3>Add Builder</h3>
+<input id="bName" placeholder="Builder / Company Name">
+<input id="bPhone" placeholder="Contact Number">
+<input id="bProject" placeholder="Project Name">
+<input id="bLocation" placeholder="Project Location">
+<button onclick="addBuilder()">SAVE BUILDER</button>
+</div>
+<div class="panel"><h3>Builder Directory</h3><div id="builderList"></div></div>
+</div>
+
+<div id="reports" class="tab">
+<h2>Business Reports</h2>
+<div class="stats">
+<div class="stat"><small>Residential</small><h2 id="reportResidential">0</h2></div>
+<div class="stat"><small>Commercial</small><h2 id="reportCommercial">0</h2></div>
+<div class="stat"><small>Plots</small><h2 id="reportPlots">0</h2></div>
+<div class="stat"><small>Interested Leads</small><h2 id="reportInterested">0</h2></div>
+</div>
+<div class="panel">
+<h3>Export Data Backup</h3>
+<p class="muted">Download your locally saved business data as a JSON backup.</p>
+<button onclick="downloadBackup()">DOWNLOAD BACKUP</button>
+</div>
+</div>
+
+<div id="settings" class="tab">
+<h2>Admin Settings</h2>
+<div class="panel">
+<h3>Private Admin Access</h3>
+<p class="muted">Admin URL secret: #CRE-PRIVATE-2026</p>
+<p class="muted">Username and password are configured in the website source code.</p>
+</div>
+<div class="panel">
+<h3>Data Storage</h3>
+<p class="muted">This version uses this browser's local storage. Export a backup regularly. It does not sync enquiries from other visitors' devices.</p>
+</div>
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+const ADMIN_USER="Admin7276";
+const ADMIN_PASS="CRE And Sons";
+const ADMIN_ROUTE="#CRE-PRIVATE-2026";
+
+let properties=JSON.parse(localStorage.getItem("cre_properties")||"null")||[
+{id:1,title:"Luxury 2 BHK Apartment",location:"Virar West",price:"₹55 Lakh",category:"Residential",type:"2 BHK",builder:"",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",video:"",description:"Modern premium apartment."},
+{id:2,title:"Premium 3 BHK Apartment",location:"Virar East",price:"₹75 Lakh",category:"Residential",type:"3 BHK",builder:"",image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",video:"",description:"Beautiful family home."}
+];
+let enquiries=JSON.parse(localStorage.getItem("cre_enquiries")||"[]");
+let builders=JSON.parse(localStorage.getItem("cre_builders")||"[]");
+let loggedIn=false;
+
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){
+localStorage.setItem("cre_properties",JSON.stringify(properties));
+localStorage.setItem("cre_enquiries",JSON.stringify(enquiries));
+localStorage.setItem("cre_builders",JSON.stringify(builders));
+}
+function showPage(){
+const admin=location.hash===ADMIN_ROUTE;
+document.getElementById("sitePage").style.display=admin?"none":"block";
+document.getElementById("adminPage").style.display=admin?"block":"none";
+if(!admin)renderPublic();
+}
+window.addEventListener("hashchange",showPage);
+
+function renderPublic(){
+const category=document.getElementById("publicCategory").value;
+const type=document.getElementById("publicBhk").value;
+const items=properties.filter(p=>(!category||p.category===category)&&(!type||p.type===type));
+document.getElementById("propertyCards").innerHTML=items.map(p=>`
+<div class="card"><img src="${safe(p.image)}" onerror="this.style.display='none'">
+<div class="card-body"><h3 class="gold">${safe(p.title)}</h3>
+<p>${safe(p.location)}</p><p>${safe(p.category)} · ${safe(p.type)}</p>
+<h3 class="gold">${safe(p.price)}</h3><p>${safe(p.description)}</p>
+<button onclick="chooseProperty('${p.id}')">Enquire Now</button>
+${p.video?`<p><a style="color:#dfbd69" href="${safe(p.video)}" target="_blank">Watch Property Video</a></p>`:""}
+</div></div>`).join("")||"<p>No properties found.</p>";
+const sel=document.getElementById("cProperty");
+sel.innerHTML='<option value="">Select Property</option>'+properties.map(p=>`<option value="${p.id}">${safe(p.title)}</option>`).join("");
+}
+function chooseProperty(id){document.getElementById("cProperty").value=id;document.getElementById("contact").scrollIntoView({behavior:"smooth"});}
+
+document.getElementById("enquiryForm").addEventListener("submit",e=>{
+e.preventDefault();
+enquiries.push({id:Date.now(),name:cName.value,phone:cPhone.value,email:cEmail.value,property:cProperty.selectedOptions[0].text,message:cMessage.value,date:new Date().toLocaleString(),status:"New"});
+save();e.target.reset();status.textContent="Thank you! Your enquiry has been saved on this device.";
+});
+
+function login(){
+if(username.value===ADMIN_USER&&password.value===ADMIN_PASS){
+loggedIn=true;
+loginScreen.style.display="none";
+adminLayout.style.display="grid";
+refreshAdmin();
+}else loginStatus.textContent="Incorrect username or password.";
+}
+function logout(){loggedIn=false;adminLayout.style.display="none";loginScreen.style.display="block";password.value="";}
+function showTab(id,btn){
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+refreshAdmin();
+}
+function refreshAdmin(){
+if(!loggedIn)return;
+statProperties.textContent=properties.length;
+statEnquiries.textContent=enquiries.length;
+statBuilders.textContent=builders.length;
+statNew.textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
+leadTotal.textContent=enquiries.length;
+leadNew.textContent=enquiries.filter(e=>(e.status||"New")==="New").length;
+leadContacted.textContent=enquiries.filter(e=>e.status==="Contacted").length;
+leadClosed.textContent=enquiries.filter(e=>e.status==="Closed").length;
+reportResidential.textContent=properties.filter(p=>p.category==="Residential").length;
+reportCommercial.textContent=properties.filter(p=>p.category==="Commercial").length;
+reportPlots.textContent=properties.filter(p=>p.category==="Plot").length;
+reportInterested.textContent=enquiries.filter(e=>e.status==="Interested").length;
+recentEnquiries.innerHTML=enquiries.slice(-5).reverse().map(e=>`<p>${safe(e.name)} · ${safe(e.phone)} · <span class="tag">${safe(e.status||"New")}</span></p>`).join("")||"No enquiries yet.";
+renderManageProperties();renderEnquiries();renderBuilders();
+}
+function clearPropertyForm(){
+["editId","pTitle","pLocation","pPrice","pCategory","pType","pBuilder","pImage","pVideo","pDescription"].forEach(id=>document.getElementById(id).value="");
+propertyFormTitle.textContent="Add New Property";
+}
+function saveProperty(){
+if(!loggedIn)return;
+let id=editId.value;
+let title=pTitle.value.trim(),location=pLocation.value.trim(),price=pPrice.value.trim();
+if(!title||!location||!price){alert("Title, location and price are required.");return;}
+let item={id:id?Number(id):Date.now(),title,location,price,category:pCategory.value,type:pType.value,builder:pBuilder.value,image:pImage.value,video:pVideo.value,description:pDescription.value};
+if(id)properties=properties.map(p=>String(p.id)===id?item:p);else properties.push(item);
+save();clearPropertyForm();refreshAdmin();renderPublic();alert("Property saved successfully.");
+}
+function editProperty(id){
+let p=properties.find(x=>String(x.id)===String(id));if(!p)return;
+editId.value=p.id;pTitle.value=p.title;pLocation.value=p.location;pPrice.value=p.price;
+pCategory.value=p.category||"";pType.value=p.type||"";pBuilder.value=p.builder||"";
+pImage.value=p.image||"";pVideo.value=p.video||"";pDescription.value=p.description||"";
+propertyFormTitle.textContent="Edit Property";
+document.getElementById("properties").scrollIntoView({behavior:"smooth"});
+}
+function deleteProperty(id){
+if(!loggedIn||!confirm("Delete this property?"))return;
+properties=properties.filter(p=>String(p.id)!==String(id));save();refreshAdmin();renderPublic();
+}
+function renderManageProperties(){
+if(!loggedIn)return;
+let q=(searchProperty.value||"").toLowerCase(),cat=filterCategory.value,type=filterBhk.value;
+let items=properties.filter(p=>(!q||(p.title+" "+p.location).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!type||p.type===type));
+propertyManagementList.innerHTML=items.map(p=>`<div class="panel">
+<b class="gold">${safe(p.title)}</b><p>${safe(p.location)} · ${safe(p.type)} · ${safe(p.price)}</p>
+<p class="small">${safe(p.category)} | Builder: ${safe(p.builder)}</p>
+<button class="action" onclick="editProperty('${p.id}')">EDIT</button>
+<button class="action danger" onclick="deleteProperty('${p.id}')">DELETE</button>
+</div>`).join("")||"No matching properties.";
+}
+function renderEnquiries(){
+if(!loggedIn)return;
+let q=(searchLead.value||"").toLowerCase(),f=leadFilter.value;
+let items=enquiries.filter(e=>(!q||(e.name+" "+e.phone).toLowerCase().includes(q))&&(!f||(e.status||"New")===f));
+enquiryManagementList.innerHTML=items.map(e=>`<div class="panel">
+<h3>${safe(e.name)}</h3><p>Phone: ${safe(e.phone)} | Email: ${safe(e.email)}</p>
+<p>Property: ${safe(e.property)}</p><p>Requirements: ${safe(e.message)}</p><p class="small">${safe(e.date)}</p>
+<select onchange="updateLead(${e.id},this.value)">
+${["New","Contacted","Interested","Closed"].map(s=>`<option ${((e.status||"New")===s)?"selected":""}>${s}</option>`).join("")}
+</select>
+<button class="action danger" onclick="deleteLead(${e.id})">DELETE LEAD</button>
+</div>`).join("")||"No matching enquiries.";
+}
+function updateLead(id,statusValue){let e=enquiries.find(x=>x.id===id);if(e){e.status=statusValue;save();refreshAdmin();}}
+function deleteLead(id){if(!confirm("Delete this enquiry?"))return;enquiries=enquiries.filter(e=>e.id!==id);save();refreshAdmin();}
+function addBuilder(){
+if(!loggedIn)return;
+if(!bName.value.trim()){alert("Enter builder name.");return;}
+builders.push({id:Date.now(),name:bName.value,phone:bPhone.value,project:bProject.value,location:bLocation.value});
+save();["bName","bPhone","bProject","bLocation"].forEach(id=>document.getElementById(id).value="");refreshAdmin();
+}
+function renderBuilders(){
+if(!loggedIn)return;
+builderList.innerHTML=builders.map(b=>`<div class="panel"><h3>${safe(b.name)}</h3><p>${safe(b.project)} · ${safe(b.location)}</p><p>${safe(b.phone)}</p><button class="action danger" onclick="deleteBuilder(${b.id})">DELETE</button></div>`).join("")||"No builders added.";
+}
+function deleteBuilder(id){if(!confirm("Delete builder?"))return;builders=builders.filter(b=>b.id!==id);save();refreshAdmin();}
+function downloadBackup(){
+let data={properties,enquiries,builders};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="CRE-business-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+showPage();
+</script>
+</body>
+</html>
